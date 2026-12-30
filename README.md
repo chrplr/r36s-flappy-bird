@@ -44,14 +44,14 @@ Each game starts easy and gets harder with each pipe, up to the 31st:
 
 | | First pipe | From the 31st on |
 |---|---|---|
-| Height of the gap | 150 px | 100 px |
+| Height of the gap | 180 px | 100 px |
 | Distance to the next pipe | 240 px | 144 px |
 
 The speed does not change. `easyGap`, `easySpacing` and `easyPipes` in `game.go` set
 this progression.
 
 To change the difficulty without rebuilding, add `-gap` (60 to 200 pixels, 100 by
-default: the final height; the first gap is 50 pixels higher, up to 200) or `-speed` (30 to 400
+default: the final height; the first gap is 80 pixels higher, up to 200) or `-speed` (30 to 400
 pixels per second, 120 by default) after `-r36s` in
 `FlappyBird.sh`.
 

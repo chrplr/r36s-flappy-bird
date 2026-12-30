@@ -208,7 +208,7 @@ func TestDifficulty(t *testing.T) {
 	for _, c := range []struct {
 		n            int
 		gap, spacing float64
-	}{{0, 150, 240}, {30, 100, 144}, {100, 100, 144}} {
+	}{{0, 180, 240}, {30, 100, 144}, {100, 100, 144}} {
 		if gap, spacing := newTestGame(1).difficulty(c.n); gap != c.gap || spacing != c.spacing {
 			t.Errorf("pipe %d: gap %g, spacing %g, want %g, %g", c.n, gap, spacing, c.gap, c.spacing)
 		}

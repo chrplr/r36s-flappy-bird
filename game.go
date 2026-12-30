@@ -34,7 +34,7 @@ const (
 	// A game starts easier: its first pipe has a gap higher by easyGap and is
 	// followed by a space wider by easySpacing. Both extras shrink with each
 	// pipe, down to none from pipe number easyPipes (counted from 0) on.
-	easyGap     = 50.0
+	easyGap     = 80.0
 	easySpacing = 96.0
 	easyPipes   = 30
 
