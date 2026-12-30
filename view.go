@@ -98,7 +98,7 @@ func drawGame(g *Game) {
 		x := math.Round(p.X+g.Scroll) - scroll
 		top := math.Round(p.GapTop)
 		blitTurned(pipe, x, top-pipeH, 0, sdl.FLIP_VERTICAL)
-		app.Screen.Blit(pipe, x, top+math.Round(p.Gap))
+		app.Screen.Blit(pipe, x, math.Round(p.GapTop+p.Gap))
 	}
 	blitTiled("base", -math.Mod(scroll, stripeW), groundY)
 

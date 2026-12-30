@@ -49,7 +49,8 @@ The speed does not change. `easyGap`, `easySpacing` and `easyPipes` in `game.go`
 this progression.
 
 To change the difficulty without rebuilding, add `-gap` (60 to 200 pixels, 100 by
-default: the final height; the first gap is 50 pixels higher, up to 200) or `-speed` (30 to 400 pixels per second, 120 by default) after `-r36s` in
+default: the final height; the first gap is 50 pixels higher, up to 200) or `-speed` (30 to 400
+pixels per second, 120 by default) after `-r36s` in
 `FlappyBird.sh`.
 
 ## Troubleshooting
@@ -85,7 +86,7 @@ Differences from flappy-bird-go:
   288×512 portrait. Pipes are seen from further away, the first one arrives about half a
   second later, and the ground is 32 pixels shorter. The physics is unchanged.
 - A game starts with higher gaps, further apart, and reaches those of flappy-bird-go at
-  the 31st pipe.
+  the 31st pipe (with the default `-gap`).
 - Start pauses.
 - After a late frame the game catches up instead of slowing down.
 

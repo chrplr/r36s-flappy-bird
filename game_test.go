@@ -156,9 +156,12 @@ func TestPipeCrashFallsToTheGround(t *testing.T) {
 	}
 }
 
-// playBot plays until n games are over and returns every event.
-func playBot(t *testing.T, seed uint64, n int) (*Game, []Event) {
+// playBot plays until n games are over and returns every event. The first game
+// starts at its firstPipe'th pipe.
+func playBot(t *testing.T, seed uint64, n, firstPipe int) (*Game, []Event) {
+	t.Helper()
 	g := newTestGame(seed)
+	g.pipeCount = firstPipe
 	var all []Event
 	for range 60 * 60 * n {
 		all = append(all, g.Step(dt60, autoplay(g))...)
@@ -170,40 +173,46 @@ func playBot(t *testing.T, seed uint64, n int) (*Game, []Event) {
 	return nil, nil
 }
 
-// The bot reaches its score in most games, each pipe gives one point, and the
-// gaps are where a player can reach them.
+// The bot reaches its score in most games, at the easiest and at the hardest, and
+// each pipe gives one point.
 func TestBot(t *testing.T) {
 	const seeds = 50
-	full := 0
-	for seed := range uint64(seeds) {
-		g, events := playBot(t, seed, 1)
-		points := 0
-		for _, e := range events {
-			switch e.Kind {
-			case EvPoint:
-				points++
-			case EvPipe:
-				if e.GapY-defaultGap/2 < groundY*0.2 || e.GapY+defaultGap/2 > groundY*0.8 {
-					t.Errorf("gap at %.1f", e.GapY)
+	for _, firstPipe := range []int{0, easyPipes} {
+		full := 0
+		for seed := range uint64(seeds) {
+			g, events := playBot(t, seed, 1, firstPipe)
+			points := 0
+			for _, e := range events {
+				if e.Kind == EvPoint {
+					points++
 				}
 			}
+			if points != g.Scores[0] {
+				t.Errorf("seed %d: %d points, score %d", seed, points, g.Scores[0])
+			}
+			if points == autoplayPoints {
+				full++
+			}
 		}
-		if points != g.Scores[0] {
-			t.Errorf("seed %d: %d points, score %d", seed, points, g.Scores[0])
+		t.Logf("from pipe %d, the bot reached %d points in %d games of %d", firstPipe, autoplayPoints, full, seeds)
+		if full < seeds/2 {
+			t.Errorf("from pipe %d, the bot reached %d points in only %d games of %d", firstPipe, autoplayPoints, full, seeds)
 		}
-		if points == autoplayPoints {
-			full++
-		}
-	}
-	t.Logf("the bot reached %d points in %d games of %d", autoplayPoints, full, seeds)
-	if full < seeds/2 {
-		t.Errorf("the bot reached %d points in only %d games of %d", autoplayPoints, full, seeds)
 	}
 }
 
 // The pipes that the game adds start far apart with high gaps, get harder one by
 // one, and start again with the next game.
 func TestDifficulty(t *testing.T) {
+	// The values given in README.md.
+	for _, c := range []struct {
+		n            int
+		gap, spacing float64
+	}{{0, 150, 240}, {30, 100, 144}, {100, 100, 144}} {
+		if gap, spacing := newTestGame(1).difficulty(c.n); gap != c.gap || spacing != c.spacing {
+			t.Errorf("pipe %d: gap %g, spacing %g, want %g, %g", c.n, gap, spacing, c.gap, c.spacing)
+		}
+	}
 	for _, final := range []float64{minGap, defaultGap, maxGap} {
 		g := NewGame(final, defaultSpeed, rand.New(rand.NewPCG(1, 0)))
 		for range 2 { // games
@@ -235,9 +244,9 @@ func TestDifficulty(t *testing.T) {
 }
 
 func TestSeed(t *testing.T) {
-	_, a := playBot(t, 7, 3)
-	_, b := playBot(t, 7, 3)
-	_, c := playBot(t, 8, 3)
+	_, a := playBot(t, 7, 3, 0)
+	_, b := playBot(t, 7, 3, 0)
+	_, c := playBot(t, 8, 3, 0)
 	if !reflect.DeepEqual(a, b) {
 		t.Error("the same seed gives two different runs")
 	}
