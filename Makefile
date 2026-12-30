@@ -15,7 +15,7 @@ build:
 # Unzip the result into the card's ports/ folder.
 package: build
 	install -m 755 FlappyBird.sh $(PORTS)/FlappyBird.sh
-	cp LICENSE LICENSE-assets NOTICE README.md $(PORTS)/flappybird/
+	cp LICENSE LICENSE-assets LICENSES-third-party NOTICE README.md $(PORTS)/flappybird/
 	rm -f dist/flappybird-r36s.zip
 	cd $(PORTS) && zip -qr ../flappybird-r36s.zip FlappyBird.sh flappybird
 

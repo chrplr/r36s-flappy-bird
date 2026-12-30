@@ -25,7 +25,8 @@ Presses are ignored for 1 s after a crash.
 
 ## Install
 
-1. Build `dist/flappybird-r36s.zip` with `make package`.
+1. Download `flappybird-r36s.zip` from the
+   [latest release](https://github.com/chrplr/r36s-flappy-bird/releases/latest).
 2. Insert the SD card in a PC and unzip the file into the `ports` folder of the
    EASYROMS partition.
 
@@ -97,4 +98,5 @@ Differences from flappy-bird-go:
 Copyright (C) 2026 Christophe Pallier. The source code is licensed under the
 [Apache License, Version 2.0](LICENSE). The pictures and sounds, by Samuel Custodio, are
 from [flappy-bird-assets](https://github.com/samuelcust/flappy-bird-assets), under the
-[MIT licence](LICENSE-assets). See [NOTICE](NOTICE).
+[MIT licence](LICENSE-assets). See [NOTICE](NOTICE). The licences of SDL and of
+the other software inside the program are in [LICENSES-third-party](LICENSES-third-party).
