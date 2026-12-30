@@ -8,7 +8,9 @@ on the device.
 
 ## Status
 
-Works on an R36S running ArkOS. The frame rate has not been noted yet.
+Works on an R36S running ArkOS. One session of 11 minutes on 2026-12-30, measured from
+the game's own log: 1.0 s to load, then 59.3 to 59.9 frames per second (66 averages
+over 10 seconds each), on a screen refreshed at 59.94 Hz.
 
 ## Controls
 
